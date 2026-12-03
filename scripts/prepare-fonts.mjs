@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 
 const fonts = {
   "FOT-RodinBokutoh Pro B.otf": "dc007b3fb233d40c4dfb754cc691b0b86c19b0dd27b596b2386b9cac58134ce7",
@@ -37,3 +37,11 @@ for (const [name, expectedHash] of Object.entries(fonts)) {
   await writeFile(destination, data);
   console.log(`Prepared ${name}`);
 }
+
+// A stable URL lets the initial HTML preload the loader font before hydration.
+const publicFonts = new URL("../public/fonts/", import.meta.url);
+await mkdir(publicFonts, { recursive: true });
+await copyFile(
+  new URL(encodeURIComponent("FOT-RodinBokutoh Pro UB.otf"), directory),
+  new URL("loader-title.otf", publicFonts),
+);

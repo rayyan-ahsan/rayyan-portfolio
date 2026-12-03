@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/prepare-fonts.mjs && next dev",
     "build": "node scripts/prepare-fonts.mjs && next build --webpack",
     "typecheck": "tsc --noEmit --incremental false",
     "lint": "eslint"

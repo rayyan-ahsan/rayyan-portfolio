@@ -43,3 +43,4 @@ next-env.d.ts
 # Local editor configuration and separately supplied font binaries
 /.claude/
 /assets/fonts/*.otf
+/public/fonts/loader-title.otf

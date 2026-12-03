@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Loader Title";
+  src: url("/fonts/loader-title.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --background: #f5ead6;
   --foreground: #2a2018;
@@ -68,7 +76,7 @@ html {
 .portfolio-loader-mark img { object-fit: contain; }
 .portfolio-loader-title {
   margin: 0;
-  font: 800 clamp(1.25rem, 5vw, 1.65rem)/1.4 var(--font-ac-title), system-ui, sans-serif;
+  font: 800 clamp(1.25rem, 5vw, 1.65rem)/1.4 "Loader Title", var(--font-ac-title), system-ui, sans-serif;
   color: #514469;
 }
 .portfolio-loader-dots { display: flex; justify-content: center; gap: 9px; margin-top: 32px; }

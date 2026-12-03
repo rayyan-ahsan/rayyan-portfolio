@@ -42,6 +42,9 @@ export default function RootLayout({
       lang="en"
       className={`${acTitle.variable} ${acUi.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="preload" href="/fonts/loader-title.otf" as="font" type="font/otf" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-full flex flex-col">
         <Script id="reset-scroll-on-refresh" strategy="beforeInteractive">
           {`(() => {
